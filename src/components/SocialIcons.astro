@@ -1,0 +1,30 @@
+---
+import { siInstagram, siThreads, siYoutube, siX, siReddit, siGithub } from 'simple-icons';
+
+const items = [
+  { href: 'https://www.instagram.com/codelogiic/', label: 'Instagram', icon: siInstagram },
+  { href: 'https://www.threads.com/@codelogiic', label: 'Threads', icon: siThreads },
+  { href: 'https://youtube.com/@codelogiic?si=6kzwzcr7bDrRqOhX', label: 'YouTube', icon: siYoutube },
+  { href: 'https://x.com/', label: 'X', icon: siX },
+  { href: 'https://www.reddit.com/user/code_logiic/', label: 'Reddit', icon: siReddit },
+  { href: 'https://github.com/canoo', label: 'GitHub', icon: siGithub },
+];
+---
+
+<div class="flex flex-wrap items-center justify-center gap-3">
+  {items.map(({ href, label, icon }) => (
+    <a
+      href={href}
+      aria-label={label}
+      target="_blank"
+      rel="noopener noreferrer"
+      class="w-10 h-10 sm:w-12 sm:h-12 md:w-14 md:h-14 inline-flex items-center justify-center rounded-md text-zinc-700 hover:text-zinc-900  shadow-sm [data-theme=dark]:text-zinc-200 [data-theme=dark]:hover:text-white "
+    >
+        <svg role="img" viewBox="0 0 32 32" class="w-6 h-6 sm:w-7 sm:h-7 md:w-8 md:h-8" xmlns="http://www.w3.org/2000/svg">
+        <title>{label}</title>
+        <path fill="currentColor" d={icon.path} />
+      </svg>
+      <span class="sr-only">{label}</span>
+    </a>
+  ))}
+</div>

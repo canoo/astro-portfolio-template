@@ -1,0 +1,21 @@
+---
+import { iconPaths } from './IconPaths';
+export interface Props {
+	icon: keyof typeof iconPaths;
+	color?: string;
+	gradient?: boolean;
+	size?: string;
+	[key: string]: any;
+}
+
+const { icon, color, gradient, size, ...props } = Astro.props;
+---
+
+<svg
+	xmlns="http://www.w3.org/2000/svg"
+	{...props}
+	style:--icon-size={size}
+	style:--icon-color={color}
+>
+	<path d={iconPaths[icon]} />
+</svg>

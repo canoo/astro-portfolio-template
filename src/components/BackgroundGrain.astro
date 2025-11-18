@@ -1,0 +1,80 @@
+---
+//import { GrainGradient } from '@paper-design/shaders-react';
+import {DynamicGrainGradient} from "./DynamicGrainGradient.jsx";
+---
+
+<!-- Full-viewport background with theme variants. Rendered behind all content. -->
+<div class="fixed inset-0 z-0 pointer-events-none bg-wrapper">
+    <!-- Dark theme background -->
+    <div class="bg-dark w-full h-full">
+        <DynamicGrainGradient
+                client:only="react"
+                width={1280}
+                height={720}
+                colors={["#7300ff", "#eba8ff", "#00bfff", "#2b00ff", "#33cc99"]}
+                colorBack="#000000"
+                softness={0.5}
+                intensity={0.5}
+                noise={0.25}
+                shape="sphere"
+                speed={3}
+                scale={0.5}
+                fit="contain"
+        />
+    </div>
+
+    <!-- Light theme background (alternate) -->
+    <div class="bg-light w-full h-full">
+        <DynamicGrainGradient
+                client:only="react"
+                width={1280}
+                height={720}
+                colors={["#a881d1", "#f5d5ff", "#a0d9ef", "#88a1e3", "#88d8b0"]}
+                colorBack="#ffffff"
+                softness={0.5}
+                intensity={0.5}
+                noise={0.25}
+                shape="sphere"
+                speed={3}
+                scale={0.5}
+                fit="contain"
+        />
+    </div>
+</div>
+
+<style>
+    .bg-dark,
+    .bg-light {
+        transition: transform 0.5s ease-in-out;
+    }
+
+    /* Scale canvases to fill viewport */
+    .bg-wrapper canvas {
+        width: 100%;
+        height: 100%;
+        display: block;
+    }
+
+    /* Toggle variants by ancestor html[data-theme] */
+    html[data-theme='dark'] .bg-dark {
+        display: block;
+    }
+
+    html[data-theme='dark'] .bg-light {
+        display: none;
+    }
+
+    html[data-theme='light'] .bg-dark {
+        display: none;
+    }
+
+    html[data-theme='light'] .bg-light {
+        display: block;
+    }
+
+    /* Apply scale transform when hovering over the page body */
+    body:hover .bg-dark,
+    body:hover .bg-light {
+        transform: scale(1.2);
+    }
+</style>

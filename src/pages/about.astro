@@ -1,0 +1,98 @@
+---
+import MainLayout from '../layouts/MainLayout.astro';
+import BackgroundAbout from "../components/BackgroundAbout.astro";
+import { CodeBox } from '../components/CodeBox.tsx';
+import { TechScroller } from '../components/TechScroller.tsx';
+import { PageTransition } from '../components/PageTransition.tsx';
+
+const code = `
+// GitHub: @canoo | Company: codelogiic
+// Portfolio: www.codelogiic.com
+
+interface TechStack {
+    devOps: string[];
+    frontend: string[];
+    backend: string[];
+    tooling: string[];
+}
+
+const techStack: TechStack = {
+    devOps: [
+        'GitHub',
+        'GitHub Actions',
+        'Cloudflare Pages'
+    ],
+    frontend: [
+        'Astro 5',
+        'React 19',
+        'TypeScript',
+        'Tailwind CSS v4',
+        'Material Tailwind',
+        'Framer Motion',
+        '@paper-design/shaders-react'
+    ],
+    backend: [
+        'C++',
+        'C#',
+        'Node.js'
+    ],
+    tooling: [
+        'Vite 6',
+        'Vitest',
+        'npm'
+    ]
+};
+
+interface Developer {
+    name: string;
+    company: string;
+    github: {
+        username: string;
+        repos: number;
+        followers: number;
+    };
+    skills: string[];
+    interests: string[];
+}
+
+const me: Developer = {
+    name: 'Emi',
+    company: 'codelogiic',
+    github: {
+        username: 'canoo',
+        repos: 3,
+        followers: 4
+    },
+    skills: [
+        ...techStack.devOps,
+        ...techStack.frontend,
+        ...techStack.backend,
+        ...techStack.tooling
+    ],
+    interests: [
+        'Open Source',
+        'Web Development',
+        'UI/UX Design',
+        'Performance Optimization',
+        'Modern Web Technologies'
+    ]
+};
+
+export default me;
+`;
+ ---
+
+ <MainLayout title="About" description="About CodeLogiic">
+   <BackgroundAbout />
+   <div class="relative z-10 flex items-center justify-center py-16 md:py-32 px-2 sm:px-4">
+     <PageTransition client:load>
+        <div class="flex flex-col items-center gap-4 sm:gap-6 md:gap-8 w-full max-w-5xl">
+          <h2 class="text-3xl sm:text-4xl md:text-5xl lg:text-7xl font-bold text-center">My Tech.</h2>
+          <TechScroller client:load />
+          <div class="w-full">
+            <CodeBox code={code} client:load />
+          </div>
+        </div>
+      </PageTransition>
+   </div>
+ </MainLayout>

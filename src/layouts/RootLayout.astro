@@ -1,0 +1,64 @@
+---
+import '../styles/global.css';
+// font import here TODO
+import favicon from '../assets/codelogiicLogo.ico';
+import BackgroundGrain from "../components/BackgroundGrain.astro";
+const {title , description} = Astro.props;
+import BackgroundGrain from "../components/BackgroundGrain.astro";
+
+const defaultTitle = 'CodeLogiic';
+const defaultDescription = 'A portfolio of passion, built for view, Projects with soul, in every hue.';
+---
+
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width" />
+    <link rel="icon" type="image/x-icon" href={favicon} />
+      <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Audiowide&family=Bodoni+Moda+SC:ital,opsz,wght@0,6..96,400..900;1,6..96,400..900&family=Coral+Pixels&family=Geo:ital@0;1&family=Geostar&family=Honk&family=Kings&family=Nabla&family=Rampart+One&family=Rubik+Iso&family=STIX+Two+Text:ital,wght@0,400..700;1,400..700&family=Schoolbell&family=Syne+Mono&display=swap" rel="stylesheet">
+    <meta name="generator" content={Astro.generator} />
+    <title>{title ?? defaultTitle}</title>
+    <meta name="description" content={description ?? defaultDescription} />
+    <script>
+      {`
+        try {
+          const stored = localStorage.getItem('theme');
+          const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+          const theme = stored === 'light' || stored === 'dark' ? stored : (prefersDark ? 'dark' : 'light');
+          document.documentElement.setAttribute('data-theme', theme);
+        } catch {}
+      `}
+    </script>
+      <script is:inline>
+      const theme = (() => {
+        const saved = localStorage.getItem('theme-preference');
+        if (saved) {
+          return saved;
+        }
+        const prefersDark = window.matchMedia(
+          '(prefers-color-scheme: dark)'
+        ).matches;
+        return prefersDark ? 'dark' : 'light';
+      })();
+
+      document.documentElement.setAttribute('data-theme', theme);
+    </script>
+  </head>
+  <body class="font-sans min-h-screen bg-[#FAFAF8] text-zinc-900 [data-theme=dark]:bg-[#0B0B0E] [data-theme=dark]:text-zinc-100">
+                <BackgroundGrain></BackgroundGrain>
+
+    <slot />
+  </body>
+</html>
+
+<style>
+  html,
+  body {
+    margin: 0;
+    width: 100%;
+    height: 100%;
+  }
+</style>

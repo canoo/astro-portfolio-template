@@ -1,0 +1,79 @@
+---
+import { ThemeSwitcher } from './ThemeSwitcher.tsx';
+import { MenuButton } from './MenuButton.tsx';
+import LogoLight from '../assets/codelogiicLogoSmall.svg';
+import LogoDark from '../assets/codelogiicLogoSmall-white.svg';
+---
+
+<nav id="main-nav">
+	<div class="menu-header">
+		<a href="/" class="site-title">
+			<LogoLight class="w-7 h-7 sm:w-8 sm:h-8 logo-light" />
+			<LogoDark class="w-7 h-7 sm:w-8 sm:h-8 logo-dark" />
+			<span class="hidden sm:inline">CodeLogiic</span>
+		</a>
+		<div class="flex items-center gap-2 sm:gap-4">
+			<ThemeSwitcher client:load />
+			<MenuButton client:load />
+		</div>
+	</div>
+</nav>
+
+<style>
+	/* SVG Logo Visibility Toggle */
+	.logo-dark {
+		display: none;
+	}
+	html[data-theme='dark'] .logo-light {
+		display: none;
+	}
+	html[data-theme='dark'] .logo-dark {
+		display: block;
+	}
+
+	nav {
+		position: fixed;
+		top: 0;
+		left: 0;
+		right: 0;
+		z-index: 9999;
+		font-family: 'Space Grotesk', sans-serif;
+		font-weight: 500;
+		background: rgba(248, 250, 252, 0.8);
+		backdrop-filter: blur(12px);
+		-webkit-backdrop-filter: blur(12px);
+		border-bottom: 1px solid rgba(226, 232, 240, 0.5);
+	}
+
+	html[data-theme='dark'] nav {
+		background: rgba(15, 23, 42, 0.8);
+		border-bottom: 1px solid rgba(51, 65, 85, 0.5);
+	}
+
+	.menu-header {
+		display: flex;
+		justify-content: space-between;
+		align-items: center;
+		gap: 0.5rem;
+		padding: 0.75rem 1rem;
+	}
+
+	@media (min-width: 640px) {
+		.menu-header {
+			padding: 1rem 2rem;
+		}
+	}
+
+	.site-title {
+		display: flex;
+		gap: 0.5rem;
+		align-items: center;
+		line-height: 1.1;
+		text-decoration: none;
+		font-size: 1.25rem;
+		color: #0f172a;
+	}
+	html[data-theme='dark'] .site-title {
+		color: #f8fafc;
+	}
+</style>

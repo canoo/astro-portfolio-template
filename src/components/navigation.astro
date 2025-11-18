@@ -1,0 +1,15 @@
+---
+import NavLink from "./NavLink.astro";
+
+---
+<div class="fixed inset-0 z-50 flex flex-col items-center justify-center gap-10 pointer-events-none"
+>
+    {/* Hidden button for mobile/screen readers, as requested */}
+    <button class="sr-only focus:not-sr-only pointer-events-auto hidden">
+        Menu
+    </button>
+
+    <NavLink href="/about">About</NavLink>
+    <NavLink href="/projects">Projects</NavLink>
+    <NavLink href="/contact">Contact</NavLink>
+</div>

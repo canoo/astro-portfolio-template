@@ -1,0 +1,49 @@
+# Kiro Agent Steering - codelogiic.com
+
+## Project Overview
+Personal portfolio website built with Astro 5, React 19, and Tailwind CSS v4. Features animated components, theme switching, and shader backgrounds.
+
+## Tech Stack
+- Astro 5 (SSR framework)
+- React 19 (UI components)
+- Tailwind CSS v4 (styling)
+- TypeScript (type safety)
+- Vitest (testing)
+- Cloudflare Pages (deployment)
+
+## Key Patterns
+- Astro-first: Use `.astro` for layouts and static content
+- React for interactivity: Client-side components with `client:*` directives
+- Theme system: `data-theme` attribute on `<html>` for light/dark modes
+- Minimal code: Keep implementations concise and focused
+
+## Testing
+- Framework: Vitest + Testing Library
+- Run tests: `npm test`
+- Watch mode: `npm run test:watch`
+- Test location: `src/**/__tests__/*.test.{ts,tsx}`
+
+## Component Guidelines
+- Use TypeScript for all components
+- Prefer functional components
+- Keep components small and focused
+- Use Tailwind for styling (no CSS modules)
+- Theme-aware: Use `[data-theme=dark]:` variants
+
+## File Structure
+- `/src/pages/` - Route pages (Astro)
+- `/src/components/` - Reusable components
+- `/src/layouts/` - Layout wrappers
+- `/src/lib/` - Data and utilities
+- `/src/assets/` - Static assets
+- `/public/` - Public files
+
+## Development
+- Dev server: `npm run dev` (port 4321)
+- Build: `npm run build`
+- Preview: `npm run preview`
+
+## Deployment
+- Platform: Cloudflare Pages
+- Auto-deploy: Push to main branch
+- Config: `wrangler.jsonc`

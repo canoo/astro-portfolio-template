@@ -1,0 +1,49 @@
+---
+import { DynamicGrainGradient } from './DynamicGrainGradient.jsx';
+---
+
+<div class="fixed inset-0 z-0 pointer-events-none bg-wrapper">
+  <!-- Dark theme background -->
+  <div class="bg-dark w-full h-full">
+    <DynamicGrainGradient
+      client:only="react"
+       width={1280}
+      height={720}
+      colorBack="#000000"
+      colorFront="#00b3ff"
+      shape="wave"
+      type="4x4"
+      size={2}
+      speed={1}
+      scale={0.64}
+      offsetX={-0.02}
+      offsetY={0.22}
+    />
+  </div>
+
+  <!-- Light theme background -->
+  <div class="bg-light w-full h-full">
+    <DynamicGrainGradient
+      client:only="react"
+       width={1280}
+      height={720}
+      colorBack="#00b3ff"
+      colorFront="#000000"
+      shape="wave"
+      type="4x4"
+      size={2}
+      speed={1}
+      scale={0.64}
+      offsetX={-0.02}
+      offsetY={0.22}
+    />
+  </div>
+</div>
+
+<style>
+  .bg-wrapper canvas { width: 100%; height: 100%; display: block; }
+  html[data-theme='dark'] .bg-dark { display: block; }
+  html[data-theme='dark'] .bg-light { display: none; }
+  html[data-theme='light'] .bg-dark { display: none; }
+  html[data-theme='light'] .bg-light { display: block; }
+</style>

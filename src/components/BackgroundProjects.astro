@@ -1,0 +1,41 @@
+---
+import { DynamicDithering } from './DynamicDithering.tsx';
+---
+
+<div class="fixed inset-0 z-0 pointer-events-none bg-wrapper">
+  <!-- Dark theme background -->
+  <div class="bg-dark w-full h-full">
+    <DynamicDithering
+      client:only="react"
+      colorBack="#000000"
+      colorFront="#33cc99"
+      shape="warp"
+      type="4x4"
+      size={2}
+      speed={0.2}
+      scale={0.4}
+    />
+  </div>
+
+  <!-- Light theme background -->
+  <div class="bg-light w-full h-full">
+    <DynamicDithering
+      client:only="react"
+      colorBack="#ffffff"
+      colorFront="#20c997"
+      shape="warp"
+      type="4x4"
+      size={2}
+      speed={0.2}
+      scale={0.4}
+    />
+  </div>
+</div>
+
+<style>
+  .bg-wrapper canvas { width: 100%; height: 100%; display: block; }
+  html[data-theme='dark'] .bg-dark { display: block; }
+  html[data-theme='dark'] .bg-light { display: none; }
+  html[data-theme='light'] .bg-dark { display: none; }
+  html[data-theme='light'] .bg-light { display: block; }
+</style>

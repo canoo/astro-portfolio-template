@@ -1,0 +1,18 @@
+---
+import SocialIcons from '../components/SocialIcons.astro';
+import {AnimatedLogo} from './animatedLogo.tsx';
+const year = new Date().getFullYear();
+---
+
+<footer class="relative z-20 w-full ">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-6 flex w-full items-center justify-center">
+        <!-- Main vertical group, centered -->
+        <div class="flex flex-col items-center gap-8">
+            <!-- Top row: Social Icons -->
+            <SocialIcons/>
+
+            <!-- Copyright -->
+            <p class="text-xs sm:text-sm text-zinc-600 dark:text-zinc-400">© {year} CodeLogiic. All rights reserved.</p>
+        </div>
+    </div>
+</footer>

@@ -1,0 +1,26 @@
+{
+  "main": "dist/_worker.js/index.js",
+  "name": "main",
+  "compatibility_date": "2025-11-10",
+  "compatibility_flags": [
+    "nodejs_compat",
+    "global_fetch_strictly_public"
+  ],
+  "routes": [
+    "www.codelogiic.com/*",
+    "codelogiic.com/*"
+  ],
+  "assets": {
+    "binding": "ASSETS",
+    "directory": "./dist"
+  },
+  "observability": {
+    "enabled": true
+  },
+  "env": {
+    "dev": {
+      "name": "codelogiicdotcom-dev",
+      "workers_dev": true
+    }
+  }
+}

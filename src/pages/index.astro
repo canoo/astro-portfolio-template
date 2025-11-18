@@ -1,0 +1,10 @@
+---
+import MainLayout from "../layouts/MainLayout.astro";
+import BackgroundGrain from "../components/BackgroundGrain.astro";
+import { AnimatedTypewriter } from "../components/AnimatedTypewriter.tsx";
+---
+
+<MainLayout>
+  <BackgroundGrain />
+  <AnimatedTypewriter client:load />
+</MainLayout>

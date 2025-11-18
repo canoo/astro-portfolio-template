@@ -1,0 +1,73 @@
+---
+import { Code } from 'astro:components';
+const { code, lang = 'typescript' } = Astro.props;
+---
+
+<div class="code-window w-full max-w-4xl rounded-lg shadow-2xl overflow-hidden border">
+  <div class="window-header relative flex items-center px-3 sm:px-6 py-2 sm:py-3 border-b">
+    <div class="dots flex gap-1.5 sm:gap-2">
+      <span class="dot w-2.5 h-2.5 sm:w-3 sm:h-3 rounded-full bg-red-500"></span>
+      <span class="dot w-2.5 h-2.5 sm:w-3 sm:h-3 rounded-full bg-yellow-500"></span>
+      <span class="dot w-2.5 h-2.5 sm:w-3 sm:h-3 rounded-full bg-green-500"></span>
+    </div>
+    <div class="title absolute inset-x-0 text-center text-xs text-zinc-500 dark:text-zinc-400 font-mono">
+      about-me.ts
+    </div>
+  </div>
+  <div class="code-content p-3 sm:p-4 md:p-6 overflow-x-auto text-sm sm:text-base">
+    <Code
+      code={code}
+      lang={lang}
+      theme="css-variables"
+    />
+  </div>
+</div>
+
+<style>
+  /* Light Theme Styles */
+  .code-window {
+    background-color: #f8fafc; /* slate-50 */
+    border-color: #e2e8f0; /* slate-200 */
+  }
+  .window-header {
+    background-color: #f1f5f9; /* slate-100 */
+    border-color: #e2e8f0; /* slate-200 */
+  }
+  /* The Shiki theme uses CSS variables that we can override */
+  .code-content {
+    --astro-code-color-text: #0f172a; /* slate-900 */
+    --astro-code-color-background: #f8fafc; /* slate-50 */
+    --astro-code-token-constant: #9333ea; /* purple-600 */
+    --astro-code-token-string: #ca8a04; /* yellow-600 */
+    --astro-code-token-comment: #64748b; /* slate-500 */
+    --astro-code-token-keyword: #db2777; /* pink-600 */
+    --astro-code-token-parameter: #ea580c; /* orange-600 */
+    --astro-code-token-function: #2563eb; /* blue-600 */
+    --astro-code-token-string-expression: #7c3aed; /* violet-600 */
+    --astro-code-token-punctuation: #475569; /* slate-600 */
+    --astro-code-token-link: #d97706; /* amber-600 */
+  }
+
+  /* Dark Theme Overrides */
+  html[data-theme='dark'] .code-window {
+    background-color: #0f172a; /* slate-900 */
+    border-color: #334155; /* slate-700 */
+  }
+  html[data-theme='dark'] .window-header {
+    background-color: #1e293b; /* slate-800 */
+    border-color: #334155; /* slate-700 */
+  }
+  html[data-theme='dark'] .code-content {
+    --astro-code-color-text: #cbd5e1; /* slate-300 */
+    --astro-code-color-background: #0f172a; /* slate-900 */
+    --astro-code-token-constant: #a78bfa; /* violet-400 */
+    --astro-code-token-string: #fde047; /* yellow-300 */
+    --astro-code-token-comment: #64748b; /* slate-500 */
+    --astro-code-token-keyword: #f472b6; /* pink-400 */
+    --astro-code-token-parameter: #fb923c; /* orange-400 */
+    --astro-code-token-function: #60a5fa; /* blue-400 */
+    --astro-code-token-string-expression: #c084fc; /* purple-400 */
+    --astro-code-token-punctuation: #94a3b8; /* slate-400 */
+    --astro-code-token-link: #f59e0b; /* amber-500 */
+  }
+</style>

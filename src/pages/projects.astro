@@ -1,0 +1,27 @@
+---
+import MainLayout from '../layouts/MainLayout.astro';
+import BackgroundProjects from "../components/BackgroundProjects.astro";
+import { ProjectCard } from '../components/ProjectCard.tsx';
+import { projects } from '../lib/projects';
+import { PageTransition } from '../components/PageTransition.tsx';
+ ---
+
+ <MainLayout title="Projects" description="My Projects">
+   <BackgroundProjects />
+   <div class="relative z-10 flex flex-col items-center justify-start h-full pt-20 md:pt-32 px-4 pb-16">
+     <div class="text-center mb-8 md:mb-12">
+       <h1 class="text-5xl md:text-7xl font-bold mb-4">My Work</h1>
+       <p class="text-xl md:text-2xl text-zinc-700 dark:text-zinc-300">
+         A selection of projects I'm proud of.
+       </p>
+     </div>
+
+     <PageTransition client:visible>
+       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-8 max-w-6xl">
+         {projects.map(project => (
+           <ProjectCard project={project} client:only="react" />
+         ))}
+       </div>
+     </PageTransition>
+   </div>
+ </MainLayout>
