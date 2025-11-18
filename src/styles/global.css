@@ -29,14 +29,14 @@
 body {
     font-family: 'Space Grotesk', sans-serif;
     line-height: 1.6;
-    /* Default (light theme) text color */
-    color: #111827; /* A dark gray, less harsh than pure black */
+    color: #1a1a2e;
     transition: color 0.3s ease-in-out, background-color 0.3s ease-in-out;
+    background: linear-gradient(135deg, #fce4ec 0%, #f3e5f5 100%);
 }
 
-/* Dark theme text color */
 html[data-theme='dark'] body {
-    color: #e5e7eb; /* A light gray for better readability */
+    color: #f8e1f4;
+    background: linear-gradient(135deg, #2d1b3d 0%, #1a0f2e 100%);
 }
 
 main {

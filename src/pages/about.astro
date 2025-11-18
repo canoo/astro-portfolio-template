@@ -6,75 +6,62 @@ import { TechScroller } from '../components/TechScroller.tsx';
 import { PageTransition } from '../components/PageTransition.tsx';
 
 const code = `
-// GitHub: @canoo | Company: codelogiic
-// Portfolio: www.codelogiic.com
+// Designer Portfolio | UI/UX Specialist
+// Crafting beautiful, user-centered experiences
 
-interface TechStack {
-    devOps: string[];
-    frontend: string[];
-    backend: string[];
-    tooling: string[];
+interface DesignTools {
+    design: string[];
+    prototyping: string[];
+    development: string[];
 }
 
-const techStack: TechStack = {
-    devOps: [
-        'GitHub',
-        'GitHub Actions',
-        'Cloudflare Pages'
+const toolbox: DesignTools = {
+    design: [
+        'Figma',
+        'Adobe XD',
+        'Sketch',
+        'Illustrator',
+        'Photoshop'
     ],
-    frontend: [
-        'Astro 5',
-        'React 19',
+    prototyping: [
+        'InVision',
+        'Figma',
+        'Adobe XD'
+    ],
+    development: [
+        'React',
+        'Next.js',
         'TypeScript',
-        'Tailwind CSS v4',
-        'Material Tailwind',
-        'Framer Motion',
-        '@paper-design/shaders-react'
-    ],
-    backend: [
-        'C++',
-        'C#',
-        'Node.js'
-    ],
-    tooling: [
-        'Vite 6',
-        'Vitest',
-        'npm'
+        'Tailwind CSS',
+        'HTML5',
+        'CSS3'
     ]
 };
 
-interface Developer {
+interface Designer {
     name: string;
-    company: string;
-    github: {
-        username: string;
-        repos: number;
-        followers: number;
-    };
-    skills: string[];
-    interests: string[];
+    role: string;
+    specialties: string[];
+    approach: string[];
 }
 
-const me: Developer = {
-    name: 'Emi',
-    company: 'codelogiic',
-    github: {
-        username: 'canoo',
-        repos: 3,
-        followers: 4
-    },
-    skills: [
-        ...techStack.devOps,
-        ...techStack.frontend,
-        ...techStack.backend,
-        ...techStack.tooling
+const me: Designer = {
+    name: 'Creative Designer',
+    role: 'UI/UX Designer & Front-end Developer',
+    specialties: [
+        'User Interface Design',
+        'User Experience Design',
+        'Design Systems',
+        'Brand Identity',
+        'Prototyping',
+        'Front-end Development'
     ],
-    interests: [
-        'Open Source',
-        'Web Development',
-        'UI/UX Design',
-        'Performance Optimization',
-        'Modern Web Technologies'
+    approach: [
+        'User-Centered Design',
+        'Accessibility First',
+        'Design Thinking',
+        'Iterative Process',
+        'Data-Driven Decisions'
     ]
 };
 
@@ -82,12 +69,12 @@ export default me;
 `;
  ---
 
- <MainLayout title="About" description="About CodeLogiic">
+ <MainLayout title="About" description="About Designer Portfolio">
    <BackgroundAbout />
    <div class="relative z-10 flex items-center justify-center py-16 md:py-32 px-2 sm:px-4">
      <PageTransition client:load>
         <div class="flex flex-col items-center gap-4 sm:gap-6 md:gap-8 w-full max-w-5xl">
-          <h2 class="text-3xl sm:text-4xl md:text-5xl lg:text-7xl font-bold text-center">My Tech.</h2>
+          <h2 class="text-3xl sm:text-4xl md:text-5xl lg:text-7xl font-bold text-center">My Tools.</h2>
           <TechScroller client:load />
           <div class="w-full">
             <CodeBox code={code} client:load />
