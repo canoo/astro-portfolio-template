@@ -1,25 +1,106 @@
-# codelogiic.com
-A portfolio of passion, built for view, Projects with soul, in every hue.
+# Astro Portfolio Template
 
-## What's inside
-- Astro 5 + React 19 + Tailwind CSS v4 (via `@tailwindcss/vite`).
-- Astro-first layout structure: `RootLayout.astro` for head/meta and `MainLayout.astro` for site chrome.
-- Top-left animated H1 on the home page that shuffles through a curated set of display fonts (client-only React component).
-- HeroUI Navbar at the top: logo left, page links center, theme toggle right; colors adapt per theme.
-- Top-right Sun/Moon theme switch with persisted preference and SSR-safe initialization.
-- Minimal backgrounds: off-white (light) and onyx black (dark), no shader background.
-- Site logo from local assets (`src/assets/codelogiicLogo.svg`) rendered with the `LiquidMetal` shader using provided parameters (light diamond/white tint, dark circle/#2C5D72 tint); favicon from `src/assets/codelogiicLogo.ico`.
-- Footer social icons (Instagram, Threads, YouTube, X, Reddit, GitHub) using `simple-icons`, styled for readable contrast in both light and dark modes.
+A modern, customizable portfolio template built with Astro 5, React 19, and Tailwind CSS v4.
 
-## Development
-- Node 20 LTS recommended.
+## 🎨 Three Variants Available
+
+This template comes in three distinct styles to match your professional identity:
+
+### 1. **Developer** (main branch)
+- Clean, minimal design
+- Tech-focused with development tools
+- Perfect for software engineers and full-stack developers
+- Color scheme: Neutral grays with subtle accents
+
+### 2. **Designer** (designer-variant branch)
+- Purple/pink gradient aesthetic
+- UI/UX and design tool icons (Figma, Adobe XD, Sketch, etc.)
+- Ideal for UI/UX designers and creative professionals
+- Color scheme: Purple (#2d1b3d) to pink gradients
+
+### 3. **Agency** (agency-variant branch)
+- Blue/cyan professional theme
+- Enterprise and full-stack focus
+- Great for development agencies and consultancies
+- Color scheme: Blue (#0c1e2e) to cyan gradients
+
+## ✨ Features
+
+- **Astro 5** + **React 19** + **Tailwind CSS v4**
+- Animated components with typewriter effects
+- Glass-effect header with paper-design shaders
+- Auto-scrolling tech icons
+- Project cards with Gumroad integration
+- Theme switching (light/dark mode)
+- Fully responsive design
+- TypeScript support
+- Vitest testing setup
+
+## 🚀 Quick Start
+
+```bash
+# Clone the repository
+git clone https://github.com/canoo/astro-portfolio-template.git
+
+# Choose your variant (optional)
+git checkout designer-variant  # or agency-variant
+
+# Install dependencies
+npm ci
+
+# Start development server
+npm run dev
+
+# Build for production
+npm run build
+```
+
+## 📦 What's Inside
+
+- **Astro-first layout structure**: `RootLayout.astro` for head/meta and `MainLayout.astro` for site chrome
+- **Animated components**: Typewriter effects, scrolling tech icons, smooth transitions
+- **Glass-effect header**: Fixed navigation with backdrop blur
+- **Project showcase**: Cards with image galleries and Gumroad integration
+- **Code display**: Syntax-highlighted code boxes with copy functionality
+- **Theme system**: Persistent light/dark mode with SSR support
+- **Social links**: Footer with customizable social media icons
+
+## 🛠️ Customization
+
+### Update Your Information
+
+1. **Projects** (`src/lib/projects.ts`): Add your projects with images, descriptions, and tech stacks
+2. **Tech Icons** (`src/lib/techIcons.ts`): Customize the technologies you want to display
+3. **About Page** (`src/pages/about.astro`): Update the code snippet with your information
+4. **Colors** (`src/styles/global.css`): Adjust the color scheme to match your brand
+
+### Add Your Assets
+
+- Replace logo: `src/assets/codelogiicLogo.svg`
+- Replace favicon: `src/assets/codelogiicLogo.ico`
+- Add project images: `public/images/`
+
+## 📝 Development
+
+- Node 20 LTS recommended
 - Install: `npm ci`
 - Dev: `npm run dev`
-- Build: `npm run build` then `npm run preview`
+- Build: `npm run build`
+- Preview: `npm run preview`
+- Test: `npm test`
 
-## Theming
-Set `data-theme` on `<html>` during SSR (in `RootLayout.astro`) and toggle it on the client (via `ThemeSwitch.tsx` and `ThemeToggle.astro`). Tailwind attribute variants like `[data-theme=dark]:` are used for styles. Background shaders render separate light/dark canvases and are shown/hidden via the `data-theme` attribute to avoid costly re-initialization.
+## 🎯 Perfect For
 
-## Assets
-- Favicon: `src/assets/codelogiicLogo.ico`
-- Logo (SVG): `src/assets/codelogiicLogo.svg`
+- Freelance developers and designers
+- Development agencies
+- UI/UX professionals
+- Full-stack engineers
+- Creative technologists
+
+## 📄 License
+
+MIT License - feel free to use this template for your portfolio!
+
+---
+
+Built with ❤️ using Astro, React, and Tailwind CSS
