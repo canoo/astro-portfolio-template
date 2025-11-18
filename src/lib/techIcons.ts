@@ -17,8 +17,6 @@ import {
     siExpress,
     siDjango,
     siJavascript,
-    siHtml5,
-    siCss3,
     siGit,
     siVercel,
     siSupabase,
@@ -27,6 +25,9 @@ import {
     siNestjs,
     siAwslambda,
     siCloudflare,
+    siKubernetes,
+    siTerraform,
+    siJenkins,
 } from 'simple-icons';
 
 export const techIcons: Record<string, { path: string; hex: string }> = {
@@ -49,8 +50,6 @@ export const techIcons: Record<string, { path: string; hex: string }> = {
     'Express': siExpress,
     'Django': siDjango,
     'JavaScript': siJavascript,
-    'HTML5': siHtml5,
-    'CSS3': siCss3,
     'Git': siGit,
     'Vercel': siVercel,
     'Supabase': siSupabase,
@@ -59,4 +58,7 @@ export const techIcons: Record<string, { path: string; hex: string }> = {
     'NestJS': siNestjs,
     'AWS': siAwslambda,
     'Cloudflare': siCloudflare,
+    'Kubernetes': siKubernetes,
+    'Terraform': siTerraform,
+    'Jenkins': siJenkins,
 };

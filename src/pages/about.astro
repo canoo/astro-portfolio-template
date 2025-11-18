@@ -6,88 +6,93 @@ import { TechScroller } from '../components/TechScroller.tsx';
 import { PageTransition } from '../components/PageTransition.tsx';
 
 const code = `
-// GitHub: @canoo | Company: codelogiic
-// Portfolio: www.codelogiic.com
+// Full-Stack Development Agency
+// Building scalable enterprise solutions
 
 interface TechStack {
-    devOps: string[];
     frontend: string[];
     backend: string[];
-    tooling: string[];
+    database: string[];
+    devOps: string[];
+    cloud: string[];
 }
 
-const techStack: TechStack = {
-    devOps: [
-        'GitHub',
-        'GitHub Actions',
-        'Cloudflare Pages'
-    ],
+const stack: TechStack = {
     frontend: [
-        'Astro 5',
-        'React 19',
+        'React',
+        'Next.js',
+        'Vue.js',
+        'Angular',
         'TypeScript',
-        'Tailwind CSS v4',
-        'Material Tailwind',
-        'Framer Motion',
-        '@paper-design/shaders-react'
+        'Tailwind CSS'
     ],
     backend: [
-        'C++',
-        'C#',
-        'Node.js'
+        'Node.js',
+        'NestJS',
+        'Python',
+        'Django',
+        'Express',
+        'GraphQL'
     ],
-    tooling: [
-        'Vite 6',
-        'Vitest',
-        'npm'
+    database: [
+        'PostgreSQL',
+        'MongoDB',
+        'MySQL',
+        'Redis',
+        'Firebase'
+    ],
+    devOps: [
+        'Docker',
+        'Kubernetes',
+        'Jenkins',
+        'Terraform',
+        'Git'
+    ],
+    cloud: [
+        'AWS',
+        'Cloudflare',
+        'Vercel'
     ]
 };
 
-interface Developer {
+interface Agency {
     name: string;
-    company: string;
-    github: {
-        username: string;
-        repos: number;
-        followers: number;
-    };
-    skills: string[];
-    interests: string[];
+    services: string[];
+    expertise: string[];
+    clients: number;
 }
 
-const me: Developer = {
-    name: 'Emi',
-    company: 'codelogiic',
-    github: {
-        username: 'canoo',
-        repos: 3,
-        followers: 4
-    },
-    skills: [
-        ...techStack.devOps,
-        ...techStack.frontend,
-        ...techStack.backend,
-        ...techStack.tooling
+const agency: Agency = {
+    name: 'Full-Stack Agency',
+    services: [
+        'Enterprise Web Applications',
+        'SaaS Platform Development',
+        'API Development & Integration',
+        'Cloud Infrastructure',
+        'DevOps & CI/CD',
+        'Technical Consulting'
     ],
-    interests: [
-        'Open Source',
-        'Web Development',
-        'UI/UX Design',
-        'Performance Optimization',
-        'Modern Web Technologies'
-    ]
+    expertise: [
+        'Microservices Architecture',
+        'Scalable Systems',
+        'Real-Time Applications',
+        'Database Optimization',
+        'Cloud Migration',
+        'Performance Tuning'
+    ],
+    clients: 50
 };
 
-export default me;
+export default agency;
 `;
  ---
 
- <MainLayout title="About" description="About CodeLogiic">
+ <MainLayout title="About" description="About Full-Stack Agency">
    <BackgroundAbout />
    <div class="relative z-10 flex items-center justify-center py-16 md:py-32 px-2 sm:px-4">
      <PageTransition client:load>
         <div class="flex flex-col items-center gap-4 sm:gap-6 md:gap-8 w-full max-w-5xl">
-          <h2 class="text-3xl sm:text-4xl md:text-5xl lg:text-7xl font-bold text-center">My Tech.</h2>
+          <h2 class="text-3xl sm:text-4xl md:text-5xl lg:text-7xl font-bold text-center">Our Stack.</h2>
           <TechScroller client:load />
           <div class="w-full">
             <CodeBox code={code} client:load />
